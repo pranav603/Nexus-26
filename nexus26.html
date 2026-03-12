@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS'26 — ASIMO Technical Club</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-brand">NEXUS'26</div>
+  <div class="loader-sub">ASIMO Technical Club</div>
+  <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-mark">NX</div>
+    <span class="nav-logo-text">NEXUS</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active-link">Home</a></li>
+    <li><a onclick="showPage('sponsors')" id="nav-sponsors">Sponsors</a></li>
+    <li><a onclick="showPage('events')" id="nav-events">Events</a></li>
+    <li><a onclick="showPage('schedule')" id="nav-schedule">Schedule</a></li>
+    <li><a onclick="showPage('register')" id="nav-register">Register</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></div>
+    <div style="position:relative;">
+      <div class="profile-btn" onclick="toggleDD()">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </div>
+      <div class="profile-dropdown" id="profileDD">
+        <a class="dropdown-item" onclick="showPage('register');switchAuth('login');closeDD()"><span class="d-icon">⚡</span>Login</a>
+        <a class="dropdown-item" onclick="showPage('register');switchAuth('signup');closeDD()"><span class="d-icon">✦</span>Sign Up</a>
+        <div class="dd-divider"></div>
+        <a class="dropdown-item" onclick="closeDD()"><span class="d-icon">◈</span>Dashboard</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('home');toggleMob()">Home</a>
+  <a onclick="showPage('sponsors');toggleMob()">Sponsors</a>
+  <a onclick="showPage('events');toggleMob()">Events</a>
+  <a onclick="showPage('schedule');toggleMob()">Schedule</a>
+  <a onclick="showPage('register');toggleMob()">Register</a>
+  <a onclick="showPage('about');toggleMob()">About Us</a>
+</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div><div class="blob blob-4"></div>
+    <div class="dot-grid"></div>
+    <div class="shape shape-1"></div><div class="shape shape-2"></div><div class="shape shape-3"></div>
+    <div class="shape shape-4"></div><div class="shape shape-5"></div><div class="shape shape-6"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><div class="badge-dot"></div>ASIMO Technical Club Presents</div>
+      <h1 class="hero-title"><span class="txt-gradient">NEXUS</span><span class="year-tag">'26</span></h1>
+      <p class="hero-sub">Annual Technical Festival</p>
+      <p class="hero-org">Organized by ASIMO Technical Club</p>
+      <div class="hero-btns">
+        <a class="btn btn-outline-grad" onclick="openBrochure()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Download Brochure
+        </a>
+        <a class="btn btn-grad" onclick="showPage('register')">
+          Register Now
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">18+</div><div class="stat-label">Events</div></div>
+        <div class="stat"><div class="stat-num">₹25K+</div><div class="stat-label">Prize Pool</div></div>
+        <div class="stat"><div class="stat-num">2K+</div><div class="stat-label">Participants</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Days</div></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-brand">NEXUS'26</div>
+    <div class="footer-tagline">ASIMO Technical Club — Est. 2018</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a><a onclick="showPage('events')">Events</a>
+      <a onclick="showPage('schedule')">Schedule</a><a onclick="showPage('register')">Register</a>
+      <a onclick="showPage('about')">About</a><a href="mailto:nexus@asimo.edu">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 ASIMO Technical Club. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- SPONSORS -->
+<div class="page" id="page-sponsors">
+  <section id="sponsors">
+    <div class="section-eyebrow">Our Partners</div>
+    <div class="section-title">Meet Our <span>Sponsors</span></div>
+    <div class="section-sub">Powering innovation and supporting the next generation of tech leaders</div>
+    <div style="max-width:1000px;margin:0 auto;">
+      <div class="sponsors-tier">
+        <div class="tier-label">🏆 Title Sponsors — Platinum</div>
+        <div class="sponsors-row">
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-gold"><img src="assets/sponsors/technova.png" alt="Technova Logo"></div><div class="sponsor-name">TECHNOVA</div><div class="sponsor-type">Technology Solutions</div></div>
+          <!-- <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-gold">🔒</div><div class="sponsor-name">CYBERX</div><div class="sponsor-type">Cybersecurity</div></div> -->
+        </div>
+      </div>
+      <div class="sponsors-tier">
+        <div class="tier-label">⭐ Gold Sponsors</div>
+        <div class="sponsors-row">
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-silver"><img src="assets/sponsors/technova.png" alt="Technova Logo"></div><div class="sponsor-name">QUANTUMBIT</div><div class="sponsor-type">Cloud Computing</div></div>
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-silver"><img src="assets/sponsors/neuralnet.png" alt="NeuralNet Logo"></div><div class="sponsor-name">NEURALNET</div><div class="sponsor-type">AI & Machine Learning</div></div>
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-silver"><img src="assets/sponsors/roboCraft.png" alt="RoboCraft Logo"></div><div class="sponsor-name">ROBOCRAFT</div><div class="sponsor-type">Robotics</div></div>
+        </div>
+      </div>
+      <div class="sponsors-tier">
+        <div class="tier-label">🥉 Silver Sponsors</div>
+        <div class="sponsors-row">
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-bronze"><img src="assets/sponsors/datastream.png" alt="DataStream Logo"></div><div class="sponsor-name">DATASTREAM</div><div class="sponsor-type">Data Analytics</div></div>
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-bronze"><img src="assets/sponsors/hexacore.png" alt="Hexacore Logo"></div><div class="sponsor-name">HEXACORE</div><div class="sponsor-type">Hardware</div></div>
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-bronze"><img src="assets/sponsors/netpulse.png" alt="NetPulse Logo"></div><div class="sponsor-name">NETPULSE</div><div class="sponsor-type">Networking</div></div>
+          <div class="card sponsor-card reveal"><div class="sponsor-logo-wrap slogo-bronze"><img src="assets/sponsors/bitforge.png" alt="BitForge Logo"></div><div class="sponsor-name">BITFORGE</div><div class="sponsor-type">Software Dev</div></div>
+        </div>
+      </div>
+      <!-- <div class="sponsor-cta-box reveal">
+        <h3>Become a Sponsor 🚀</h3>
+        <p>Partner with NEXUS'26 and put your brand in front of 3,000+ of India's brightest tech minds. Get nationwide campus visibility and connect directly with future talent.</p>
+        <a class="btn btn-grad" href="mailto:sponsorships@asimo.edu">Get Sponsorship Kit</a>
+      </div> -->
+    </div>
+  </section>
+  <footer><div class="footer-brand">NEXUS'26</div><div class="footer-tagline">ASIMO Technical Club</div><div class="footer-copy">© 2026 ASIMO Technical Club. All rights reserved.</div></footer>
+</div>
+
+<!-- EVENTS -->
+<div class="page" id="page-events">
+  <section id="events">
+    <div class="section-eyebrow">Compete & Win</div>
+    <div class="section-title">Explore <span>Events</span></div>
+    <div class="section-sub">20+ events across technical, robotics, gaming, and more categories</div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterEvents('all',this)">All Events</button>
+      <button class="filter-btn" onclick="filterEvents('tech',this)">Technical</button>
+      <button class="filter-btn" onclick="filterEvents('hack',this)">Hackathon</button>
+      <button class="filter-btn" onclick="filterEvents('robo',this)">Robotics</button>
+      <button class="filter-btn" onclick="filterEvents('game',this)">Gaming</button>
+      <button class="filter-btn" onclick="filterEvents('paper',this)">Paper</button>
+    </div>
+    <div class="events-grid" id="eventsGrid">
+      <div class="card event-card reveal" data-cat="hack"><div class="event-img"><img src="assets/events/hexahack.jpg" alt="HexaHack"></div><div class="event-cat ec-hack">Hackathon</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div class="event-name">HexaHack 2026</div><div class="event-prize">₹50,000 Prize Pool</div><div class="event-desc">36-hour hackathon to build solutions for real-world problems. Solo or teams of up to 4 members.</div><div class="event-meta"><span>⏱ 36 Hours</span><span>👥 Team of 4</span><span>📍 Main Audi</span></div></div>
+
+      <div class="card event-card reveal" data-cat="robo"><div class="event-img"><img src="assets/events/robowars.jpg" alt="RoboWars"></div><div class="event-cat ec-robo">Robotics</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div class="event-name">RoboWars</div><div class="event-prize">₹40,000 Prize Pool</div><div class="event-desc">Combat robotics: build and battle your bot in an arena designed to test strength and agility.</div><div class="event-meta"><span>⏱ Day 1 & 2</span><span>👥 Team of 3</span><span>📍 Arena B</span></div></div>
+
+      <div class="card event-card reveal" data-cat="tech"><div class="event-img"><img src="assets/events/hexahack.jpg" alt="HexaHack"></div><div class="event-cat ec-tech">Technical</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div 
+      class="event-name">Code Sprint</div><div class="event-prize">₹25,000 Prize Pool</div><div class="event-desc">Competitive coding challenge with algorithmic puzzles from beginner to expert level.</div><div class="event-meta"><span>⏱ 3 Hours</span><span>👥 Individual</span><span>📍 CS Lab</span></div></div>
+
+      <div class="card event-card reveal" data-cat="tech"><div class="event-img"><img src="assets/events/hexahack.jpg" alt="HexaHack"></div><div class="event-cat ec-tech">Technical</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div 
+      class="event-name">Circuit Design</div><div class="event-prize">₹20,000 Prize Pool</div><div class="event-desc">Design and implement electronic circuits to solve problems using minimal components.</div><div class="event-meta"><span>⏱ 4 Hours</span><span>👥 Team of 2</span><span>📍 ECE Lab</span></div></div>
+
+      <div class="card event-card reveal" data-cat="robo"><div class="event-img"><img src="assets/events/robowars.jpg" alt="RoboWars"></div><div class="event-cat ec-robo">Robotics</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div class="event-name">Line Follower</div><div class="event-prize">₹15,000 Prize Pool</div><div class="event-desc">Build an autonomous bot that navigates a complex track with obstacles at maximum speed.</div><div class="event-meta"><span>⏱ Day 2</span><span>👥 Team of 2</span><span>📍 Robo Arena</span></div></div>
+
+      <div class="card event-card reveal" data-cat="game"><div class="event-img"><img src="assets/events/valotournament.jpg" alt="ValoTournament"></div><div class="event-cat ec-game">Gaming</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div class="event-name">ValoTournament</div><div class="event-prize">₹30,000 Prize Pool</div><div class="event-desc">Valorant 5v5 bracket tournament. Prove your team's tactical dominance across maps.</div><div class="event-meta"><span>⏱ Day 1 & 2</span><span>👥 Team of 5</span><span>📍 Gaming Zone</span></div></div>
+
+      <div class="card event-card reveal" data-cat="paper"><div class="event-img"><img src="assets/events/hexahack.jpg" alt="HexaHack"></div><div class="event-cat ec-paper">Paper</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div class="event-name">TechTalk</div><div class="event-prize">₹10,000 Prize Pool</div><div class="event-desc">Present your research paper on cutting-edge technologies to a panel of expert judges.</div><div class="event-meta"><span>⏱ 15 min each</span><span>👥 Individual</span><span>📍 Seminar Hall</span></div></div>
+
+      <div class="card event-card reveal" data-cat="tech"><div class="event-img"><img src="assets/events/hexahack.jpg" alt="HexaHack"></div><div class="event-cat ec-tech">Technical</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div class="event-name">AI Ideathon</div><div class="event-prize">₹35,000 Prize Pool</div><div class="event-desc">Pitch your AI-powered idea to industry experts. Conceptualize, validate, and present it live.</div><div class="event-meta"><span>⏱ 6 Hours</span><span>👥 Team of 3</span><span>📍 Innovation Lab</span></div></div>
+
+      <div class="card event-card reveal" data-cat="game"><div class="event-img"><img src="assets/events/valotournament.jpg" alt="ValoTournament"></div><div class="event-cat ec-game">Gaming</div><a href="assets/events/hexahack-details.pdf" target="_blank" class="event-btn">More Details</a><div class="event-name">FIFA Masters</div><div class="event-prize">₹12,000 Prize Pool</div><div class="event-desc">FIFA 1v1 knockout tournament. Show off your skills in this classic gaming showdown.</div><div class="event-meta"><span>⏱ Day 1</span><span>👥 Individual</span><span>📍 Gaming Zone</span></div></div>
+    </div>
+  </section>
+  <footer><div class="footer-brand">NEXUS'26</div><div class="footer-tagline">ASIMO Technical Club</div><div class="footer-copy">© 2026 ASIMO Technical Club. All rights reserved.</div></footer>
+</div>
+<div id="eventModal" class="event-modal">
+  <div class="event-modal-content">
+
+    <span class="close-btn" onclick="closeEvent()">✖</span>
+
+    <h2 id="modalTitle"></h2>
+    <p id="modalDesc"></p>
+
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="page" id="page-schedule">
+  <section id="schedule">
+    <div class="section-eyebrow">Program</div>
+    <div class="section-title">Event <span>Schedule</span></div>
+    <div class="section-sub">March 14–15, 2026 · Two days of non-stop tech action</div>
+    <div class="schedule-tabs">
+      <button class="tab-btn active" onclick="switchTab('day1',this)">📅 Day 01 — Mar 14</button>
+      <button class="tab-btn" onclick="switchTab('day2',this)">📅 Day 02 — Mar 15</button>
+    </div>
+    <div class="schedule-day active" id="sched-day1">
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">08:00<br>09:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Registrations & Check-In</div><div class="tl-venue">📍 Main Gate / Registration Desk</div><span class="tl-chip chip-gen">General</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">09:30<br>10:30</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Inaugural Ceremony</div><div class="tl-venue">📍 Main Auditorium</div><span class="tl-chip chip-key">Keynote</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">11:00<br>14:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Code Sprint — Round 1</div><div class="tl-venue">📍 CS Laboratory, Block C</div><span class="tl-chip chip-tech">Technical</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">11:00<br>ongoing</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">HexaHack Begins</div><div class="tl-venue">📍 Innovation Hub, Block A</div><span class="tl-chip chip-hack">Hackathon</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">12:00<br>13:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Lunch Break</div><div class="tl-venue">📍 College Cafeteria</div><span class="tl-chip chip-gen">Break</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">14:00<br>17:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">RoboWars — Qualifiers</div><div class="tl-venue">📍 Arena B, Ground Floor</div><span class="tl-chip chip-robo">Robotics</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">14:00<br>17:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">ValoTournament — Group Stage</div><div class="tl-venue">📍 Gaming Zone, Block D</div><span class="tl-chip chip-game">Gaming</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">17:30<br>18:30</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Guest Lecture: AI in 2030</div><div class="tl-venue">📍 Seminar Hall 1</div><span class="tl-chip chip-key">Keynote</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">20:00<br>22:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div></div><div class="tl-body"><div class="tl-name">Cultural Night & DJ</div><div class="tl-venue">📍 Open Air Amphitheatre</div><span class="tl-chip chip-cul">Cultural</span></div></div>
+    </div>
+    <div class="schedule-day" id="sched-day2">
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">09:00<br>10:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Workshop: Machine Learning Fundamentals</div><div class="tl-venue">📍 Seminar Hall 2</div><span class="tl-chip chip-ws">Workshop</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">10:00<br>13:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Code Sprint — Finals</div><div class="tl-venue">📍 CS Laboratory, Block C</div><span class="tl-chip chip-tech">Technical</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">10:00<br>13:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Circuit Design Competition</div><div class="tl-venue">📍 Electronics Lab, Block B</div><span class="tl-chip chip-tech">Technical</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">11:00<br>14:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">HexaHack — Presentations</div><div class="tl-venue">📍 Innovation Hub, Block A</div><span class="tl-chip chip-hack">Hackathon</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">13:00<br>14:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">Lunch Break</div><div class="tl-venue">📍 College Cafeteria</div><span class="tl-chip chip-gen">Break</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">14:00<br>17:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">RoboWars — Grand Finals</div><div class="tl-venue">📍 Arena B, Ground Floor</div><span class="tl-chip chip-robo">Robotics</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">14:30<br>17:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-name">AI Ideathon — Finals Pitch</div><div class="tl-venue">📍 Innovation Lab</div><span class="tl-chip chip-tech">Technical</span></div></div>
+      <div class="card tl-item reveal"><div class="tl-time-col"><div class="tl-time">17:30<br>19:00</div></div><div class="tl-dot-col"><div class="tl-dot"></div></div><div class="tl-body"><div class="tl-name">Valedictory & Prize Distribution</div><div class="tl-venue">📍 Main Auditorium</div><span class="tl-chip chip-close">Closing</span></div></div>
+    </div>
+  </section>
+  <footer><div class="footer-brand">NEXUS'26</div><div class="footer-tagline">ASIMO Technical Club</div><div class="footer-copy">© 2026 ASIMO Technical Club. All rights reserved.</div></footer>
+</div>
+
+<!-- REGISTER -->
+<div class="page" id="page-register">
+  <section id="register">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+    <div class="auth-wrap">
+      <div class="auth-header">
+        <div class="brand">NEXUS'26</div>
+        <h1>Welcome</h1>
+        <p>Join 3,000+ participants at the biggest tech fest</p>
+      </div>
+      <div class="auth-card">
+        <div class="auth-toggle">
+          <button class="auth-tab active" id="loginTab" onclick="switchAuth('login')">Login</button>
+          <button class="auth-tab" id="signupTab" onclick="switchAuth('signup')">Sign Up</button>
+        </div>
+        <div class="auth-form active" id="loginForm">
+          <div class="form-head"><div class="form-title">Sign In</div><div class="form-sub">Access your NEXUS'26 dashboard</div></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="you@example.com"></div>
+          <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" placeholder="••••••••"></div>
+          <a href="#" class="forgot-link">Forgot password?</a>
+          <button class="btn btn-grad btn-full" onclick="handleLogin()">Sign In <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <div class="form-footer">New here? <a onclick="switchAuth('signup')">Create an account</a></div>
+        </div>
+        <div class="auth-form" id="signupForm">
+          <div class="form-head"><div class="form-title">Create Account</div><div class="form-sub">Join NEXUS'26 and start competing</div></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input" placeholder="Arjun"></div>
+            <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input" placeholder="Singh"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input" placeholder="you@example.com"></div>
+          <div class="form-group"><label class="form-label">College / Institution</label><input type="text" class="form-input" placeholder="Your College Name"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Phone</label><input type="tel" class="form-input" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="form-group"><label class="form-label">Year</label><select class="form-input"><option value="">Select</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" placeholder="Min. 8 characters"></div>
+          <button class="btn btn-grad btn-full" onclick="handleSignup()">Create Account <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <div class="form-footer">Already registered? <a onclick="switchAuth('login')">Sign in</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <section id="about">
+    <div class="section-eyebrow">Who We Are</div>
+    <div class="section-title">About <span>ASIMO Club</span></div>
+    <div class="section-sub">Building the next generation of innovators since 2018</div>
+    <div class="about-wrap">
+      <div class="about-text">
+        <h2>The <span>ASIMO</span> Technical Club</h2>
+        <p>ASIMO (Advanced Students in Innovative Machine Operations) is the premier technical club of our institution, dedicated to fostering a culture of innovation, engineering excellence, and creative problem-solving.</p>
+        <p>Founded in 2018, ASIMO has grown into a 400+ member powerhouse driving excellence across robotics, AI, software development, and electronics.</p>
+        <p>NEXUS'26 is our flagship annual festival — a 2-day extravaganza bringing together the sharpest minds from across India to compete, collaborate, and celebrate technology.</p>
+        <div style="margin-top:1.5rem;display:flex;gap:0.8rem;flex-wrap:wrap;">
+          <a class="btn btn-grad" href="mailto:contact@asimo.edu">Get In Touch</a>
+          <a class="btn btn-outline-grad" onclick="showPage('events')">View Events</a>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="about-graphic">
+          <div class="ag-ring ag-ring-1"></div><div class="ag-ring ag-ring-2"></div><div class="ag-ring ag-ring-3"></div>
+          <div class="ag-center">ASIMO<br>CLUB</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-bottom:2.5rem;">
+      <div class="section-eyebrow">Core Team</div>
+      <div class="section-title" style="font-size:1.7rem;">Meet the <span>Team</span></div>
+    </div>
+    <div class="team-grid">
+      <div class="card team-card reveal"><div class="team-av" style="background:var(--grad-main);">AK</div><div class="team-name">Aditya Kumar</div><div class="team-role">Club President</div></div>
+      <div class="card team-card reveal"><div class="team-av" style="background:var(--grad-warm);">PR</div><div class="team-name">Priya Rajan</div><div class="team-role">Event Director</div></div>
+      <div class="card team-card reveal"><div class="team-av" style="background:var(--grad-cool);">SM</div><div class="team-name">Siddharth Menon</div><div class="team-role">Tech Lead</div></div>
+      <div class="card team-card reveal"><div class="team-av" style="background:linear-gradient(135deg,#f093fb,#f5576c);">NG</div><div class="team-name">Nisha Gupta</div><div class="team-role">Design Head</div></div>
+      <div class="card team-card reveal"><div class="team-av" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">RV</div><div class="team-name">Rahul Verma</div><div class="team-role">Sponsorship Head</div></div>
+      <div class="card team-card reveal"><div class="team-av" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">TK</div><div class="team-name">Tanisha Kaur</div><div class="team-role">Marketing Head</div></div>
+    </div>
+    <div class="about-stats">
+      <div class="astat reveal"><div class="astat-num">400+</div><div class="astat-label">Members</div></div>
+      <div class="astat reveal"><div class="astat-num">8</div><div class="astat-label">Years</div></div>
+      <div class="astat reveal"><div class="astat-num">50+</div><div class="astat-label">Projects</div></div>
+      <div class="astat reveal"><div class="astat-num">15+</div><div class="astat-label">Awards</div></div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-brand">NEXUS'26</div>
+    <div class="footer-tagline">ASIMO Technical Club — Est. 2018</div>
+    <div class="footer-links">
+      <a onclick="showPage('home')">Home</a><a onclick="showPage('events')">Events</a>
+      <a onclick="showPage('schedule')">Schedule</a><a onclick="showPage('register')">Register</a>
+      <a href="mailto:contact@asimo.edu">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 ASIMO Technical Club. All rights reserved.</div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
